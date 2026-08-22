@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import './App.css'
 
 import { DashboardMetrics } from './components/DashboardMetrics'
+import { ActionList } from './components/ActionList'
 import { IncidentFilters } from './components/IncidentFilters'
 import { IncidentQueue } from './components/IncidentQueue'
 import { SignalTimeline } from './components/SignalTimeline'
@@ -69,7 +70,8 @@ function App() {
           </article>
           <article className="panel" id="actions">
             <h2>Response actions</h2>
-            <p>Owners, deadlines, and follow-up tasks will live here.</p>
+            <p>Owners, deadlines, and follow-up tasks from the active bridge.</p>
+            <ActionList actions={actionItems} incidents={incidents} />
           </article>
           <article className="panel" id="services">
             <h2>Service ownership</h2>

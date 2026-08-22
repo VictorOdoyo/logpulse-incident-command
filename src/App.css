@@ -335,3 +335,46 @@ h1 {
   background: #dcfce7;
   color: #166534;
 }
+
+.action-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.action-card {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 12px;
+  align-items: flex-start;
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.action-card input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.action-card strong,
+.action-card span,
+.action-card small {
+  display: block;
+}
+
+.action-card span,
+.action-card small {
+  color: #63758a;
+  margin-top: 4px;
+}
+
+.action-card.done {
+  background: #f8fafc;
+}
+
+.action-card.done strong {
+  text-decoration: line-through;
+  color: #63758a;
+}
