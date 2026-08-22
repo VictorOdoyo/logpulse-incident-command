@@ -12,6 +12,7 @@ import { ServiceRoster } from './components/ServiceRoster'
 import { StatusBoard } from './components/StatusBoard'
 import { actionItems, incidents, services, signals } from './data/seed'
 import { savedViews } from './data/views'
+import { useLocalStorage } from './hooks/useLocalStorage'
 import { filterIncidents, type IncidentFilters as IncidentFiltersState } from './lib/incidentSelectors'
 
 const defaultFilters: IncidentFiltersState = {
@@ -22,7 +23,7 @@ const defaultFilters: IncidentFiltersState = {
 }
 
 function App() {
-  const [filters, setFilters] = useState(defaultFilters)
+  const [filters, setFilters] = useLocalStorage('logpulse:incident-filters', defaultFilters)
   const [incidentModalOpen, setIncidentModalOpen] = useState(false)
   const visibleIncidents = useMemo(() => filterIncidents(incidents, filters), [filters])
 
