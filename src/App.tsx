@@ -1,12 +1,7 @@
 import './App.css'
 
 import { actionItems, incidents, services, signals } from './data/seed'
-import { formatNumber } from './lib/format'
-import { countBySeverity, getAverageLatency, getImpactedUsers } from './lib/incidentSelectors'
-
-const severityCounts = countBySeverity(incidents)
-const activeIncidents = incidents.filter((incident) => incident.status !== 'resolved')
-const openActions = actionItems.filter((action) => !action.done)
+import { DashboardMetrics } from './components/DashboardMetrics'
 
 function App() {
   return (
@@ -40,28 +35,7 @@ function App() {
           </button>
         </header>
 
-        <section className="metric-grid" aria-label="Incident metrics">
-          <article>
-            <span>Active incidents</span>
-            <strong>{activeIncidents.length}</strong>
-            <small>{severityCounts.critical} critical right now</small>
-          </article>
-          <article>
-            <span>Impacted users</span>
-            <strong>{formatNumber(getImpactedUsers(incidents))}</strong>
-            <small>Across active customer paths</small>
-          </article>
-          <article>
-            <span>Average latency</span>
-            <strong>{getAverageLatency(activeIncidents)}ms</strong>
-            <small>Current active incident mean</small>
-          </article>
-          <article>
-            <span>Open actions</span>
-            <strong>{openActions.length}</strong>
-            <small>{signals.length} correlated signals</small>
-          </article>
-        </section>
+        <DashboardMetrics incidents={incidents} actionItems={actionItems} signals={signals} />
 
         <section className="placeholder-grid">
           <article className="panel" id="incidents">
