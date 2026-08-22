@@ -1,4 +1,5 @@
 import type { ActionItem, Incident, Signal } from '../types'
+import { getOpenActionCount, getOverdueActionCount } from '../lib/actionSelectors'
 import { formatNumber } from '../lib/format'
 import { countBySeverity, getAverageLatency, getImpactedUsers } from '../lib/incidentSelectors'
 
@@ -11,7 +12,8 @@ interface DashboardMetricsProps {
 export function DashboardMetrics({ incidents, actionItems, signals }: DashboardMetricsProps) {
   const severityCounts = countBySeverity(incidents)
   const activeIncidents = incidents.filter((incident) => incident.status !== 'resolved')
-  const openActions = actionItems.filter((action) => !action.done)
+  const openActions = getOpenActionCount(actionItems)
+  const overdueActions = getOverdueActionCount(actionItems)
 
   return (
     <section className="metric-grid" aria-label="Incident metrics">
@@ -32,8 +34,8 @@ export function DashboardMetrics({ incidents, actionItems, signals }: DashboardM
       </article>
       <article>
         <span>Open actions</span>
-        <strong>{openActions.length}</strong>
-        <small>{signals.length} correlated signals</small>
+        <strong>{openActions}</strong>
+        <small>{overdueActions} overdue · {signals.length} signals</small>
       </article>
     </section>
   )
