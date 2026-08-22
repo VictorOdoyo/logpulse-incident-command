@@ -77,6 +77,9 @@ function App() {
                   {view.label}
                 </button>
               ))}
+              <button type="button" onClick={() => setFilters(defaultFilters)}>
+                Reset filters
+              </button>
             </div>
             <p>{visibleIncidents.length} incidents match the active filters.</p>
             <IncidentQueue incidents={visibleIncidents} services={services} />
