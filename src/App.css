@@ -155,6 +155,39 @@ h1 {
   margin-bottom: 18px;
 }
 
+.handoff-panel {
+  margin-bottom: 18px;
+}
+
+.handoff-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.handoff-list article {
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.handoff-list strong,
+.handoff-list span,
+.handoff-list small {
+  display: block;
+}
+
+.handoff-list span {
+  color: #42526a;
+  margin-top: 5px;
+}
+
+.handoff-list small {
+  color: #63758a;
+  margin-top: 8px;
+}
+
 .risk-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

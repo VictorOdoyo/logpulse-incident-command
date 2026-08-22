@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import './App.css'
 
 import { DashboardMetrics } from './components/DashboardMetrics'
+import { HandoffPanel } from './components/HandoffPanel'
 import { ActionList } from './components/ActionList'
 import { IncidentFilters } from './components/IncidentFilters'
 import { IncidentQueue } from './components/IncidentQueue'
@@ -64,6 +65,7 @@ function App() {
         <DashboardMetrics incidents={incidents} actionItems={actionItems} signals={signals} />
         <StatusBoard incidents={incidents} />
         <RiskPanel incidents={incidents} />
+        <HandoffPanel incidents={incidents} />
 
         <section className="placeholder-grid">
           <article className="panel" id="incidents">
