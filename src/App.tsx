@@ -1,121 +1,88 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
+import { actionItems, incidents, services, signals } from './data/seed'
+import { formatNumber } from './lib/format'
+import { countBySeverity, getAverageLatency, getImpactedUsers } from './lib/incidentSelectors'
+
+const severityCounts = countBySeverity(incidents)
+const activeIncidents = incidents.filter((incident) => incident.status !== 'resolved')
+const openActions = actionItems.filter((action) => !action.done)
+
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app-shell">
+      <aside className="sidebar" aria-label="Workspace navigation">
+        <div className="brand">
+          <span className="brand-mark">L</span>
+          <div>
+            <strong>LogPulse</strong>
+            <span>Incident command</span>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        <nav>
+          {['Overview', 'Incidents', 'Signals', 'Actions', 'Services', 'Reports'].map((item) => (
+            <a className={item === 'Overview' ? 'active' : ''} href={`#${item.toLowerCase()}`} key={item}>
+              {item}
+            </a>
+          ))}
+        </nav>
+      </aside>
 
-      <div className="ticks"></div>
+      <main className="workspace">
+        <header className="page-header">
+          <div>
+            <p className="eyebrow">SRE OPERATIONS ROOM</p>
+            <h1>LogPulse Incident Command</h1>
+            <p className="subtitle">Track live incidents, correlated telemetry, response actions, and service ownership.</p>
+          </div>
+          <button className="primary-action" type="button">
+            New incident
+          </button>
+        </header>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <section className="metric-grid" aria-label="Incident metrics">
+          <article>
+            <span>Active incidents</span>
+            <strong>{activeIncidents.length}</strong>
+            <small>{severityCounts.critical} critical right now</small>
+          </article>
+          <article>
+            <span>Impacted users</span>
+            <strong>{formatNumber(getImpactedUsers(incidents))}</strong>
+            <small>Across active customer paths</small>
+          </article>
+          <article>
+            <span>Average latency</span>
+            <strong>{getAverageLatency(activeIncidents)}ms</strong>
+            <small>Current active incident mean</small>
+          </article>
+          <article>
+            <span>Open actions</span>
+            <strong>{openActions.length}</strong>
+            <small>{signals.length} correlated signals</small>
+          </article>
+        </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <section className="placeholder-grid">
+          <article className="panel" id="incidents">
+            <h2>Incident queue</h2>
+            <p>Filtered incident list will live here.</p>
+          </article>
+          <article className="panel" id="signals">
+            <h2>Signal timeline</h2>
+            <p>Telemetry, deploy, support, and security signals will live here.</p>
+          </article>
+          <article className="panel" id="actions">
+            <h2>Response actions</h2>
+            <p>Owners, deadlines, and follow-up tasks will live here.</p>
+          </article>
+          <article className="panel" id="services">
+            <h2>Service ownership</h2>
+            <p>{services.length} services are mapped to incident routes.</p>
+          </article>
+        </section>
+      </main>
+    </div>
   )
 }
 
