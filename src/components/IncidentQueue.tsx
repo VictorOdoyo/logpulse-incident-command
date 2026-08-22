@@ -8,6 +8,15 @@ interface IncidentQueueProps {
 }
 
 export function IncidentQueue({ incidents, services }: IncidentQueueProps) {
+  if (incidents.length === 0) {
+    return (
+      <div className="empty-state">
+        <strong>No incidents match these filters</strong>
+        <span>Adjust search, severity, status, or service to widen the queue.</span>
+      </div>
+    )
+  }
+
   return (
     <div className="table-wrap">
       <table className="incident-table">

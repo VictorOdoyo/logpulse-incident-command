@@ -248,6 +248,20 @@ h1 {
   background: white;
 }
 
+.empty-state {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  border: 1px dashed #b8c7d6;
+  border-radius: 8px;
+  padding: 22px;
+  background: #f8fafc;
+}
+
+.empty-state span {
+  color: #63758a;
+}
+
 .incident-table th,
 .incident-table td {
   text-align: left;
