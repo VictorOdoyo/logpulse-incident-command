@@ -18,6 +18,7 @@ import { savedViews } from './data/views'
 import { useKeyboardShortcut } from './hooks/useKeyboardShortcut'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { filterIncidents, type IncidentFilters as IncidentFiltersState } from './lib/incidentSelectors'
+import { createIncidentSummary } from './lib/reporting'
 
 const defaultFilters: IncidentFiltersState = {
   query: '',
@@ -58,9 +59,14 @@ function App() {
             <h1>LogPulse Incident Command</h1>
             <p className="subtitle">Track live incidents, correlated telemetry, response actions, and service ownership.</p>
           </div>
-          <button className="primary-action" type="button" onClick={() => setIncidentModalOpen(true)}>
-            New incident
-          </button>
+          <div className="header-actions">
+            <button className="primary-action" type="button" onClick={() => setIncidentModalOpen(true)}>
+              New incident
+            </button>
+            <button className="secondary-action" type="button" onClick={() => window.navigator.clipboard?.writeText(createIncidentSummary(visibleIncidents))}>
+              Copy summary
+            </button>
+          </div>
         </header>
 
         <DashboardMetrics incidents={incidents} actionItems={actionItems} signals={signals} />
