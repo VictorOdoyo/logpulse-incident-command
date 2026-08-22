@@ -7,6 +7,7 @@ import { ActionList } from './components/ActionList'
 import { IncidentFilters } from './components/IncidentFilters'
 import { IncidentQueue } from './components/IncidentQueue'
 import { SignalTimeline } from './components/SignalTimeline'
+import { ServiceRoster } from './components/ServiceRoster'
 import { StatusBoard } from './components/StatusBoard'
 import { actionItems, incidents, services, signals } from './data/seed'
 import { filterIncidents, type IncidentFilters as IncidentFiltersState } from './lib/incidentSelectors'
@@ -76,6 +77,7 @@ function App() {
           <article className="panel" id="services">
             <h2>Service ownership</h2>
             <p>{services.length} services are mapped to incident routes.</p>
+            <ServiceRoster services={services} incidents={incidents} />
           </article>
         </section>
       </main>
