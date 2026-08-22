@@ -146,3 +146,28 @@ h1 {
   min-height: 220px;
   padding: 22px;
 }
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) repeat(3, minmax(130px, 180px));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.filter-bar label {
+  display: grid;
+  gap: 6px;
+  color: #42526a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.filter-bar input,
+.filter-bar select {
+  width: 100%;
+  border: 1px solid #cbd7e4;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  color: #101827;
+}

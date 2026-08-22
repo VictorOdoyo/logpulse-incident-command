@@ -1,9 +1,23 @@
+import { useMemo, useState } from 'react'
+
 import './App.css'
 
-import { actionItems, incidents, services, signals } from './data/seed'
 import { DashboardMetrics } from './components/DashboardMetrics'
+import { IncidentFilters } from './components/IncidentFilters'
+import { actionItems, incidents, services, signals } from './data/seed'
+import { filterIncidents, type IncidentFilters as IncidentFiltersState } from './lib/incidentSelectors'
+
+const defaultFilters: IncidentFiltersState = {
+  query: '',
+  severity: 'all',
+  status: 'all',
+  serviceId: 'all',
+}
 
 function App() {
+  const [filters, setFilters] = useState(defaultFilters)
+  const visibleIncidents = useMemo(() => filterIncidents(incidents, filters), [filters])
+
   return (
     <div className="app-shell">
       <aside className="sidebar" aria-label="Workspace navigation">
@@ -40,7 +54,8 @@ function App() {
         <section className="placeholder-grid">
           <article className="panel" id="incidents">
             <h2>Incident queue</h2>
-            <p>Filtered incident list will live here.</p>
+            <IncidentFilters filters={filters} services={services} onChange={setFilters} />
+            <p>{visibleIncidents.length} incidents match the active filters.</p>
           </article>
           <article className="panel" id="signals">
             <h2>Signal timeline</h2>
