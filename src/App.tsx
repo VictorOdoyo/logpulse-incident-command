@@ -4,6 +4,7 @@ import './App.css'
 
 import { DashboardMetrics } from './components/DashboardMetrics'
 import { IncidentFilters } from './components/IncidentFilters'
+import { IncidentQueue } from './components/IncidentQueue'
 import { actionItems, incidents, services, signals } from './data/seed'
 import { filterIncidents, type IncidentFilters as IncidentFiltersState } from './lib/incidentSelectors'
 
@@ -56,6 +57,7 @@ function App() {
             <h2>Incident queue</h2>
             <IncidentFilters filters={filters} services={services} onChange={setFilters} />
             <p>{visibleIncidents.length} incidents match the active filters.</p>
+            <IncidentQueue incidents={visibleIncidents} services={services} />
           </article>
           <article className="panel" id="signals">
             <h2>Signal timeline</h2>
