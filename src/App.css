@@ -159,6 +159,35 @@ h1 {
   margin-bottom: 18px;
 }
 
+.postmortem-panel {
+  margin-bottom: 18px;
+}
+
+.postmortem-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.postmortem-list article {
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.postmortem-list span {
+  display: block;
+  color: #42526a;
+  margin-top: 6px;
+}
+
+.postmortem-list ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: #63758a;
+}
+
 .handoff-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
