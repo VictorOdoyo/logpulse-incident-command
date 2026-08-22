@@ -6,6 +6,7 @@ import { DashboardMetrics } from './components/DashboardMetrics'
 import { ActionList } from './components/ActionList'
 import { IncidentFilters } from './components/IncidentFilters'
 import { IncidentQueue } from './components/IncidentQueue'
+import { NewIncidentModal } from './components/NewIncidentModal'
 import { SignalTimeline } from './components/SignalTimeline'
 import { ServiceRoster } from './components/ServiceRoster'
 import { StatusBoard } from './components/StatusBoard'
@@ -22,6 +23,7 @@ const defaultFilters: IncidentFiltersState = {
 
 function App() {
   const [filters, setFilters] = useState(defaultFilters)
+  const [incidentModalOpen, setIncidentModalOpen] = useState(false)
   const visibleIncidents = useMemo(() => filterIncidents(incidents, filters), [filters])
 
   return (
@@ -50,7 +52,7 @@ function App() {
             <h1>LogPulse Incident Command</h1>
             <p className="subtitle">Track live incidents, correlated telemetry, response actions, and service ownership.</p>
           </div>
-          <button className="primary-action" type="button">
+          <button className="primary-action" type="button" onClick={() => setIncidentModalOpen(true)}>
             New incident
           </button>
         </header>
@@ -89,6 +91,7 @@ function App() {
           </article>
         </section>
       </main>
+      <NewIncidentModal open={incidentModalOpen} services={services} onClose={() => setIncidentModalOpen(false)} />
     </div>
   )
 }
