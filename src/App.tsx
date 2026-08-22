@@ -7,6 +7,7 @@ import { ActionList } from './components/ActionList'
 import { IncidentFilters } from './components/IncidentFilters'
 import { IncidentQueue } from './components/IncidentQueue'
 import { NewIncidentModal } from './components/NewIncidentModal'
+import { RiskPanel } from './components/RiskPanel'
 import { SignalTimeline } from './components/SignalTimeline'
 import { ServiceRoster } from './components/ServiceRoster'
 import { StatusBoard } from './components/StatusBoard'
@@ -62,6 +63,7 @@ function App() {
 
         <DashboardMetrics incidents={incidents} actionItems={actionItems} signals={signals} />
         <StatusBoard incidents={incidents} />
+        <RiskPanel incidents={incidents} />
 
         <section className="placeholder-grid">
           <article className="panel" id="incidents">

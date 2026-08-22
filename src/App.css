@@ -151,6 +151,44 @@ h1 {
   margin-bottom: 18px;
 }
 
+.risk-panel {
+  margin-bottom: 18px;
+}
+
+.risk-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.risk-list article {
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.risk-list strong,
+.risk-list span,
+.risk-list small {
+  display: block;
+}
+
+.risk-list span {
+  color: #42526a;
+  min-height: 40px;
+  margin-top: 4px;
+}
+
+.risk-list meter {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.risk-list small {
+  color: #63758a;
+}
+
 .status-board {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

@@ -62,3 +62,14 @@ export function getAverageLatency(incidents: Incident[]): number {
   if (incidents.length === 0) return 0
   return Math.round(incidents.reduce((total, incident) => total + incident.latencyMs, 0) / incidents.length)
 }
+
+export function getRiskScore(incident: Incident): number {
+  const severityWeight = { critical: 100, high: 70, medium: 40, low: 15 }[incident.severity]
+  const impactWeight = Math.min(60, incident.affectedUsers / 500)
+  const errorWeight = Math.min(40, incident.errorRate * 2)
+  return Math.round(severityWeight + impactWeight + errorWeight)
+}
+
+export function getTopRiskIncidents(incidents: Incident[], limit = 3): Incident[] {
+  return [...incidents].sort((first, second) => getRiskScore(second) - getRiskScore(first)).slice(0, limit)
+}
