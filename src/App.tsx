@@ -5,6 +5,7 @@ import './App.css'
 import { DashboardMetrics } from './components/DashboardMetrics'
 import { IncidentFilters } from './components/IncidentFilters'
 import { IncidentQueue } from './components/IncidentQueue'
+import { SignalTimeline } from './components/SignalTimeline'
 import { StatusBoard } from './components/StatusBoard'
 import { actionItems, incidents, services, signals } from './data/seed'
 import { filterIncidents, type IncidentFilters as IncidentFiltersState } from './lib/incidentSelectors'
@@ -63,7 +64,8 @@ function App() {
           </article>
           <article className="panel" id="signals">
             <h2>Signal timeline</h2>
-            <p>Telemetry, deploy, support, and security signals will live here.</p>
+            <p>Telemetry, deploy, support, and security events correlated to active incidents.</p>
+            <SignalTimeline signals={signals} incidents={incidents} />
           </article>
           <article className="panel" id="actions">
             <h2>Response actions</h2>
