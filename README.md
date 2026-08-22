@@ -1,32 +1,88 @@
-# React + TypeScript + Vite
+# LogPulse Incident Command
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+LogPulse Incident Command is a React and TypeScript operations dashboard for incident response teams.
+It tracks active incidents, service ownership, correlated telemetry signals, commander handoffs, and
+response actions using local seed data.
 
-Currently, two official plugins are available:
+The project is public-safe: it contains no private logs, credentials, customer records, or external
+service integrations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Incident metrics for active incidents, impacted users, latency, and overdue actions
+- Search, severity, status, and service filters
+- Saved incident views for common response slices
+- Incident queue table with severity/status indicators
+- Status board grouped by response state
+- Risk ranking based on severity, user impact, and error rate
+- Correlated signal timeline for errors, traffic, deploys, latency, and security events
+- Response action tracker with overdue indicators
+- Service ownership roster by owner, tier, and region
+- New incident modal with first-field focus and Escape close
+- Local persistence for incident filters
+- Vitest coverage for selectors and app interactions
+- GitHub Actions CI for lint, tests, and production build
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- React
+- TypeScript
+- Vite
+- Vitest
+- Testing Library
+- oxlint
+- pnpm
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Getting Started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Install dependencies:
+
+```bash
+pnpm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Start the development server:
+
+```bash
+pnpm dev
+```
+
+Run tests:
+
+```bash
+pnpm test
+```
+
+Run lint:
+
+```bash
+pnpm lint
+```
+
+Build for production:
+
+```bash
+pnpm build
+```
+
+## Project Structure
+
+```text
+src/
+  components/   Dashboard panels and interaction surfaces
+  data/         Local incident, service, signal, action, and saved-view data
+  hooks/        Local persistence and keyboard shortcuts
+  lib/          Selectors, formatters, risk scoring, and action helpers
+  test/         Vitest setup
+  types.ts      Domain model
+```
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Incident workflows](docs/workflows.md)
+- [Testing strategy](docs/testing.md)
+
+## License
+
+MIT
