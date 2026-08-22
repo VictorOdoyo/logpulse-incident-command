@@ -1,7 +1,10 @@
 {
   "name": "logpulse-incident-command",
-  "private": true,
-  "version": "0.0.0",
+  "private": false,
+  "version": "0.1.0",
+  "description": "React incident command dashboard for SRE response workflows",
+  "license": "MIT",
+  "author": "Victor Odoyo",
   "type": "module",
   "scripts": {
     "dev": "vite",
