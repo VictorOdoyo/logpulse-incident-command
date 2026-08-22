@@ -447,6 +447,24 @@ h1 {
   color: #63758a;
 }
 
+.action-card.overdue {
+  border-color: #fecaca;
+  background: #fff7f7;
+}
+
+.action-card em {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 8px;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 900;
+}
+
 .service-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
