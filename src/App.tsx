@@ -10,6 +10,7 @@ import { SignalTimeline } from './components/SignalTimeline'
 import { ServiceRoster } from './components/ServiceRoster'
 import { StatusBoard } from './components/StatusBoard'
 import { actionItems, incidents, services, signals } from './data/seed'
+import { savedViews } from './data/views'
 import { filterIncidents, type IncidentFilters as IncidentFiltersState } from './lib/incidentSelectors'
 
 const defaultFilters: IncidentFiltersState = {
@@ -61,6 +62,13 @@ function App() {
           <article className="panel" id="incidents">
             <h2>Incident queue</h2>
             <IncidentFilters filters={filters} services={services} onChange={setFilters} />
+            <div className="saved-views" aria-label="Saved incident views">
+              {savedViews.map((view) => (
+                <button type="button" key={view.id} onClick={() => setFilters(view.filters)}>
+                  {view.label}
+                </button>
+              ))}
+            </div>
             <p>{visibleIncidents.length} incidents match the active filters.</p>
             <IncidentQueue incidents={visibleIncidents} services={services} />
           </article>

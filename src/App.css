@@ -218,6 +218,22 @@ h1 {
   color: #101827;
 }
 
+.saved-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.saved-views button {
+  border: 1px solid #cbd7e4;
+  background: #f8fafc;
+  color: #101827;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 800;
+}
+
 .table-wrap {
   overflow-x: auto;
   margin-top: 14px;
