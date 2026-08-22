@@ -5,6 +5,7 @@ import './App.css'
 import { DashboardMetrics } from './components/DashboardMetrics'
 import { IncidentFilters } from './components/IncidentFilters'
 import { IncidentQueue } from './components/IncidentQueue'
+import { StatusBoard } from './components/StatusBoard'
 import { actionItems, incidents, services, signals } from './data/seed'
 import { filterIncidents, type IncidentFilters as IncidentFiltersState } from './lib/incidentSelectors'
 
@@ -51,6 +52,7 @@ function App() {
         </header>
 
         <DashboardMetrics incidents={incidents} actionItems={actionItems} signals={signals} />
+        <StatusBoard incidents={incidents} />
 
         <section className="placeholder-grid">
           <article className="panel" id="incidents">
